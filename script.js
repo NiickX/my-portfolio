@@ -96,55 +96,24 @@ if (lightbox && lightboxImg) {
   });
 }
 
-const menuToggle = document.querySelector(".menu-toggle");
-const siteNav = document.querySelector(".site-nav");
-
-if (menuToggle && siteNav) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-    siteNav.classList.toggle("is-open", !isOpen);
-  });
-
-  siteNav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) {
-      menuToggle.setAttribute("aria-expanded", "false");
-      siteNav.classList.remove("is-open");
-    }
-  });
-}
-
 const reducedMotionQuery = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 );
 const finePointerQuery = window.matchMedia(
   "(hover: hover) and (pointer: fine)",
 );
-
-if (finePointerQuery.matches && !reducedMotionQuery.matches) {
-  document.querySelectorAll(".project-media").forEach((media) => {
-    media.addEventListener("pointermove", (event) => {
-      const bounds = media.getBoundingClientRect();
-      const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
-      media.style.setProperty("--tilt-x", `${vertical * -5}deg`);
-      media.style.setProperty("--tilt-y", `${horizontal * 5}deg`);
-    });
-
-    media.addEventListener("pointerleave", () => {
-      media.style.removeProperty("--tilt-x");
-      media.style.removeProperty("--tilt-y");
-    });
-  });
-}
-
 const depthBackground = document.querySelector(".depth-background");
-const heroVisual = document.querySelector(".hero-visual");
 
 if (depthBackground && !reducedMotionQuery.matches) {
   let pointerX = 0;
   let pointerY = 0;
   let ticking = false;
+
+  if (!depthBackground.querySelector(".depth-particles")) {
+    const particles = document.createElement("div");
+    particles.className = "depth-particles";
+    depthBackground.prepend(particles);
+  }
 
   const updateDepth = () => {
     const scrollRange =
@@ -157,10 +126,6 @@ if (depthBackground && !reducedMotionQuery.matches) {
       "--scroll-depth",
       `${scrollProgress * 120}px`,
     );
-    heroVisual?.style.setProperty("--hero-tilt-x", `${-pointerY * 0.035}deg`);
-    heroVisual?.style.setProperty("--hero-tilt-y", `${pointerX * 0.035}deg`);
-    heroVisual?.style.setProperty("--code-shift-x", `${pointerX * 0.18}px`);
-    heroVisual?.style.setProperty("--code-shift-y", `${pointerY * 0.16}px`);
     ticking = false;
   };
 
