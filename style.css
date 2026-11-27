@@ -61,6 +61,7 @@ main {
   justify-content: space-between;
   align-items: center;
   z-index: 100;
+  background: rgba(0, 0, 0, 0.9);
 }
 
 .nav a {
@@ -185,27 +186,41 @@ hr {
 
 .gallery-images {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
 }
 
 .gallery-images img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 1rem;
+  border: 1px solid rgb(76 227 223 / 0.25);
+  box-shadow: 0 0 20px rgb(76 227 223 / 0.12);
   position: relative;
   z-index: 1;
   cursor: pointer;
   transition:
     transform 0.35s ease,
-    filter 0.35s ease;
+    filter 0.35s ease,
+    opacity 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.gallery-images:hover img:not(:hover) {
+  opacity: 0.45;
+  filter: grayscale(0.6);
 }
 
 .gallery-images img:hover {
   transform: scale(1.05);
   z-index: 10;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  border-color: rgb(76 227 223 / 0.7);
+  box-shadow:
+    0 0 30px rgb(76 227 223 / 0.35),
+    0 10px 30px rgb(0 0 0 / 0.5);
 }
 
 .contact-info p {
@@ -214,6 +229,7 @@ hr {
   display: flex;
   align-items: center;
   gap: 1rem;
+  color: white;
 }
 
 .contact-info i {
@@ -404,6 +420,40 @@ footer a {
   font-size: 1.5rem;
   border-radius: 50%;
   cursor: pointer;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  width: 3.5rem;
+  height: 3.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-size: 1.4rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.lightbox-nav:hover {
+  background: var(--accent);
+  color: black;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-prev {
+  left: 1.5rem;
+}
+
+.lightbox-next {
+  right: 1.5rem;
 }
 
 html {
@@ -762,11 +812,22 @@ footer,
   }
 
   .gallery-images {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
   }
 
-  .gallery-images img {
-    height: 320px;
+  .lightbox-nav {
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 1.1rem;
+  }
+
+  .lightbox-prev {
+    left: 0.75rem;
+  }
+
+  .lightbox-next {
+    right: 0.75rem;
   }
 
   #backToTop {
@@ -774,5 +835,22 @@ footer,
     right: 1rem;
     width: 3.2rem;
     height: 3.2rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .gallery-images {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .gallery-images img:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-images img:first-child {
+    grid-column: span 2;
   }
 }

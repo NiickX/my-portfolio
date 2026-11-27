@@ -1,0 +1,168 @@
+/* Simple styles for the registration page */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  /* keep the content above the background */
+  position: relative;
+  z-index: 1;
+}
+
+.small-container {
+  max-width: 500px;
+}
+
+h1 {
+  margin: 10px 0 20px;
+}
+
+p {
+  margin: 12px 0;
+}
+
+a {
+  color: #4da3ff;
+  text-decoration: none;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* Buttons */
+button,
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  background: #4da3ff;
+}
+
+.gray {
+  background: #555;
+  color: #fff;
+}
+
+.red {
+  background: #ff8968;
+}
+
+.small {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* Messages */
+.message {
+  background: #1b3a1b;
+  border: 1px solid #4caf50;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.error {
+  background: #3a1b1b;
+  border: 1px solid #ff8968;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* Search form */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+input,
+select {
+  padding: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #fff;
+  background: #222;
+  border: 1px solid #555;
+  border-radius: 6px;
+}
+
+/* Table */
+.table-box {
+  overflow-x: auto;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(76, 227, 223, 0.25);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #444;
+  white-space: nowrap;
+}
+
+th {
+  background: #222;
+}
+
+tr:hover td {
+  background: #111;
+}
+
+.inline {
+  display: inline;
+}
+
+/* Form */
+form label {
+  display: block;
+  margin: 12px 0 5px;
+}
+
+.small-container input,
+.small-container select {
+  width: 100%;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Panel for the Add / Update form so the text is easy to read */
+.small-container form {
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(76, 227, 223, 0.25);
+  border-radius: 10px;
+}

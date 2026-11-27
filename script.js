@@ -54,12 +54,21 @@ const lightboxImg = document.getElementById("lightboxImg");
 const galleryImages = document.querySelectorAll(".gallery-images img");
 
 if (lightbox && lightboxImg) {
+  const galleryList = Array.from(galleryImages);
+  let currentIndex = -1;
   let lastFocused = null;
 
-  function openLightbox(img) {
+  function showImage(index) {
+    if (!galleryList.length) return;
+    currentIndex = (index + galleryList.length) % galleryList.length;
+    const img = galleryList[currentIndex];
     lastFocused = img;
     lightboxImg.src = img.src;
     lightboxImg.alt = img.alt;
+  }
+
+  function openLightbox(img) {
+    showImage(galleryList.indexOf(img));
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.classList.add("no-scroll");
@@ -74,7 +83,24 @@ if (lightbox && lightboxImg) {
     lastFocused?.focus();
   }
 
-  galleryImages.forEach((img) => {
+  if (galleryList.length > 1) {
+    const prevBtn = document.createElement("button");
+    prevBtn.className = "lightbox-nav lightbox-prev";
+    prevBtn.setAttribute("aria-label", "Previous image");
+    prevBtn.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+
+    const nextBtn = document.createElement("button");
+    nextBtn.className = "lightbox-nav lightbox-next";
+    nextBtn.setAttribute("aria-label", "Next image");
+    nextBtn.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+
+    prevBtn.addEventListener("click", () => showImage(currentIndex - 1));
+    nextBtn.addEventListener("click", () => showImage(currentIndex + 1));
+
+    lightbox.append(prevBtn, nextBtn);
+  }
+
+  galleryList.forEach((img) => {
     img.tabIndex = 0;
     img.setAttribute("role", "button");
 
@@ -88,12 +114,38 @@ if (lightbox && lightboxImg) {
   });
 
   lightbox.addEventListener("click", (e) => {
-    if (e.target !== lightboxImg) closeLightbox();
+    if (e.target === lightbox || e.target.closest("#lightboxClose")) {
+      closeLightbox();
+    }
   });
 
   document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+
     if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") showImage(currentIndex - 1);
+    if (e.key === "ArrowRight") showImage(currentIndex + 1);
   });
+
+  let touchStartX = 0;
+
+  lightbox.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    },
+    { passive: true },
+  );
+
+  lightbox.addEventListener(
+    "touchend",
+    (e) => {
+      const deltaX = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 50)
+        showImage(currentIndex + (deltaX < 0 ? 1 : -1));
+    },
+    { passive: true },
+  );
 }
 
 const reducedMotionQuery = window.matchMedia(
